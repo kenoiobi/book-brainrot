@@ -1,0 +1,40 @@
+video:
+  format: desktop  # desktop (1280x720) | mobile (1080x1920, TikTok/Reels)
+  fps: 30
+  encoder: amf  # auto | cpu | amf (amd gpu) | nvenc (nvidia gpu)
+  crf: 23
+
+subtitles:
+  font: Arial
+  font_size: 40
+  alignment: center
+  outline: 3
+  highlight_words: true
+  words_per_screen: 5
+
+tts:
+  mode: local
+  local_engine: edge
+  voice: en_US-lessac-medium
+  edge_voice: en-US-AriaNeural
+  cloud_provider: openai
+  cloud_voice: alloy
+
+chunking:
+  max_chars: 1000
+  min_chars: 500
+
+extract:
+  chapter_pattern: '(?i)^(chapter|part|book)\s+\d+'
+
+processing:
+  parallel_render: 2
+  parallel_tts: 2
+  align_model: base
+
+background:
+  mode: single_loop
+  clip: minecraft_parkour.mp4
+  scale_mode: cover  # cover fills frame; contain letterboxes (old behavior)
+  brightness: -0.05
+  shuffle_seed: 42
